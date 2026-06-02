@@ -1,0 +1,224 @@
+/* ── Revision Planner Page ────────────────────────────────── */
+
+/* Topics card */
+.revision-topics-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.revision-topics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.revision-topics-header h3 { font-size: 1.1rem; }
+
+.revision-no-history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.revision-icon { font-size: 2.5rem; }
+
+.revision-list-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+
+.revision-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.revision-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.revision-chip.weak   { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+.revision-chip.manual { background: rgba(124,58,237,0.15); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.3); }
+
+.chip-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.7;
+  padding: 0;
+  transition: opacity 0.15s;
+}
+.chip-remove:hover { opacity: 1; }
+
+.revision-manual-add {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Loading */
+.revision-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+/* Progress card */
+.revision-progress-card {
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.revision-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.revision-progress-label { font-weight: 600; font-size: 0.9rem; }
+.revision-progress-pct   { font-size: 0.82rem; color: var(--text-muted); }
+.revision-progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.revision-progress-fill {
+  height: 100%;
+  background: var(--grad-brand);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* Tip */
+.revision-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: rgba(6,182,212,0.06) !important;
+  border-color: rgba(6,182,212,0.2) !important;
+}
+.revision-tip-icon { font-size: 1.3rem; flex-shrink: 0; }
+.revision-tip p    { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Timeline */
+.revision-timeline { display: flex; flex-direction: column; gap: 0; }
+
+.revision-day-card {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  overflow: visible;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  animation: fadeUp 0.5s both;
+  transition: all var(--transition);
+}
+.revision-day-card.completed {
+  border-color: rgba(16,185,129,0.3);
+  background: rgba(16,185,129,0.04);
+}
+
+.revision-day-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 24px 24px;
+  flex-shrink: 0;
+}
+.revision-day-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+.revision-day-card.completed .revision-day-circle {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  box-shadow: 0 4px 16px rgba(16,185,129,0.4);
+}
+.revision-day-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 8px;
+}
+
+.revision-day-content {
+  flex: 1;
+  padding: 20px 24px;
+  min-width: 0;
+}
+.revision-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.revision-day-title { font-size: 1rem; color: var(--text-primary); }
+.revision-day-focus { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+.revision-day-meta  { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+/* Task checklist */
+.revision-task-list { display: flex; flex-direction: column; gap: 8px; }
+.revision-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.revision-task:hover  { background: rgba(255,255,255,0.06); border-color: var(--accent); }
+.revision-task.done   { opacity: 0.55; }
+.revision-task.done .revision-task-text { text-decoration: line-through; color: var(--text-muted); }
+
+.revision-task input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.revision-task-text { font-size: 0.875rem; color: var(--text-secondary); }
+
+/* Footer */
+.revision-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .revision-manual-add { flex-direction: column; align-items: stretch; }
+  .revision-day-marker { padding-left: 16px; }
+  .revision-day-content { padding: 16px; }
+}
